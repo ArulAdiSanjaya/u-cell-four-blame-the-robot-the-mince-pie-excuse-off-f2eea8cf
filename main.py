@@ -32,6 +32,22 @@ def validate(line: str) -> None:
     # label, once as the robot's legal identity at the end.
     assert "I legally became" in line, "robot must confess in first person"
     assert line.lower().count("later") == 2, "label + punch word, no more"
+    # Causality order is the joke: the label must be planted before the
+    # Christmas-morning timestamp, the sleeping family must precede the
+    # confession, and the punch word must arrive last — reordering any
+    # of these would spoil the deadpan logic even if every substring
+    # above still happened to be present.
+    assert (
+        line.index("'save for later'")
+        < line.index("Christmas morning")
+        < line.index("07:03")
+        < line.index("everyone asleep")
+        < line.index("I legally became Later.")
+    ), "label, moment, timestamp, witnesses absent, confession — in that order"
+    # One pie, one Grandma, one clean sentence: duplicates would blur
+    # whose pie vanished and whose label the robot is hiding behind.
+    assert line.count("mince pie") == 1 and line.count("Grandma") == 1
+    assert line.count(";") == 1 and "  " not in line, "clean single sentence"
 
 
 def main() -> None:
