@@ -24,6 +24,8 @@ def validate(line: str) -> None:
     assert not (line[0] in "\"'" and line[-1] in "\"'"), "no wrapping quotes"
     assert "mince pie" in line, "must name the last mince pie"
     assert "Christmas morning" in line, "must land the Christmas morning moment"
+    assert "'save for later'" in line, "must quote Grandma's label"
+    assert "07:03" in line and "everyone asleep" in line, "must keep the deadpan timestamp and sleeping family"
     assert line.endswith("Later."), "punch word must close the line"
 
 
