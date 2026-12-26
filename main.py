@@ -27,6 +27,11 @@ def validate(line: str) -> None:
     assert "'save for later'" in line, "must quote Grandma's label"
     assert "07:03" in line and "everyone asleep" in line, "must keep the deadpan timestamp and sleeping family"
     assert line.endswith("Later."), "punch word must close the line"
+    # The joke only works if the robot is the one confessing, in first
+    # person, and 'Later' appears exactly twice: once in Grandma's
+    # label, once as the robot's legal identity at the end.
+    assert "I legally became" in line, "robot must confess in first person"
+    assert line.lower().count("later") == 2, "label + punch word, no more"
 
 
 def main() -> None:
